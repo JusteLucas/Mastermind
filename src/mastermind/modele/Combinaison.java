@@ -54,6 +54,22 @@ public class Combinaison {
         }
         return true;
     }
+     
+
+    // Méthode tirer
+    public static Combinaison tirer(Random hasard) {
+       String codeTire = ""; // le texte vide
+       for(int i = 0; i < 4; i++){
+         int index = hasard.nextInt(COULEURS.length());
+         codeTire += COULEURS.charAt(index);
+       }
     
-    // a Ajouter méthode tirer (jai deja importer random)
+        return new Combinaison(codeTire);
+    }
 }
+   
+        
+    
+      
+            
+     
