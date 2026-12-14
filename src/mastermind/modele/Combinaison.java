@@ -42,6 +42,7 @@ public class Combinaison {
     }
 
     //methode qui regarde si la propo du joueur est OK, posez moi des questions si vous avez pas compris
+    // j'ai pas compris la partie mais bon 
     public static boolean estValide(String saisie) {
         String norm = normaliser(saisie);
         if (norm.length() != 4) {
@@ -58,7 +59,7 @@ public class Combinaison {
 
     // Méthode tirer
     public static Combinaison tirer(Random hasard) {
-       String codeTire = ""; // le texte vide
+       String codeTire = ""; // la methode prends et choisi aleatoirement les couleurs pour les ranger dnas 
        for(int i = 0; i < 4; i++){
          int index = hasard.nextInt(COULEURS.length());
          codeTire += COULEURS.charAt(index);
