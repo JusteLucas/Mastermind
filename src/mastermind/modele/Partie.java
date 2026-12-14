@@ -23,5 +23,28 @@ public class Partie {
         this.essais = new ArrayList<>();
         this.etat = "en cours";
     }
+
+    public int getNombreEssais() {
+        return essais.size();
+    }
+
+    public Essai getEssai(int i) {
+        return essais.get(i);
+    }
+
+    public String getEtat() {
+        return etat;
+    }
+
+    public boolean estTerminee() {
+        return !"en cours".equals(etat);
+    }
+
+    public String getSecretRevele() {
+        if (!estTerminee()) {
+            return "????";
+        }
+        return secret.getCode();
+    }
+
 }
-//test
