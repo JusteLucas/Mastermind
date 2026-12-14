@@ -44,6 +44,27 @@ public class Verification {
 
         Resultat res2 = Evaluateur.evaluer(new Combinaison("RBRV"), new Combinaison("BRRR"));
         System.out.println("Doublons (1/2) -> BP: " + res2.getBienPlaces() + " | MP: " + res2.getMalPlaces());
-    }
 
+        //  tests  jalon 4 (Partie)
+        Partie p1 = new Partie(new Combinaison("RBRV"));
+        System.out.println("Secret public : " + p1.getSecretRevele());
+        System.out.println("XYZ : " + p1.proposer("XYZ") + " / taille : " + p1.getNombreEssais());
+        System.out.println("brrr : " + p1.proposer("brrr") + " / taille : " + p1.getNombreEssais());
+
+        Partie p2 = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 9; i++) {
+            p2.proposer("JJOO");
+        }
+        p2.proposer("RBRV");
+        System.out.println("Etat : " + p2.getEtat() + " / taille : " + p2.getNombreEssais() + " / secret : " + p2.getSecretRevele());
+        System.out.println("Coup apres victoire : " + p2.proposer("JJOO") + " / taille : " + p2.getNombreEssais());
+
+        Partie p3 = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 10; i++) {
+            p3.proposer("JJOO");
+        }
+        System.out.println("Etat : " + p3.getEtat() + " / taille : " + p3.getNombreEssais() + " / secret : " + p3.getSecretRevele());
+        System.out.println("Essai 1 : " + p3.getEssai(0).getProposition().getCode());
+        System.out.println("Essai 10 : " + p3.getEssai(9).getProposition().getCode());
+    }
 }
