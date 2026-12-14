@@ -24,3 +24,4 @@ public class Partie {
         this.etat = "en cours";
     }
 }
+//test
