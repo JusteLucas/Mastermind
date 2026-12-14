@@ -3,16 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package mastermind.console;
+
 import mastermind.modele.Essai;
+import mastermind.modele.Partie;
 
 /**
  *
- * @author alex nico lucas
- * premiere console qui permet d'afficher le tableau 
- * 
+ * @author alex nico lucas premiere console qui permet d'afficher le tableau
+ *
  */
 public class MainConsole {
-  public static void afficherLigne(int numero, Essai essai) {
+
+    public static void afficherLigne(int numero, Essai essai) {
         if (essai == null) {
             System.out.println(numero + "|....| - | - ");
             return;
@@ -25,7 +27,16 @@ public class MainConsole {
 
     }
 
+    public static void afficherPlateau(Partie partie) {
+        System.out.println("Essai | Proposition |BP | MP");
+        for (int i = 0; i < Partie.MAX_ESSAIS; i ++) {
+            Essai essai;
+            if (i < partie.getNombreEssais()) {
+                essai = partie.getEssai(i);
+            } else {
+                essai = null;
+            }
+            afficherLigne(i + 1, essai);
+        }
+    }
 }
-
-    
-
