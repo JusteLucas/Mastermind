@@ -4,10 +4,23 @@
  */
 package mastermind.modele;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author cl261
  */
 public class Partie {
-    
+
+    public static final int MAX_ESSAIS = 10;
+
+    private final Combinaison secret;
+    private final ArrayList<Essai> essais;
+    private String etat;
+
+    public Partie(Combinaison secret) {
+        this.secret = secret;
+        this.essais = new ArrayList<>();
+        this.etat = "en cours";
+    }
 }
