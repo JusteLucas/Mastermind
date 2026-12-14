@@ -38,7 +38,7 @@ public class Verification {
         Combinaison alea = Combinaison.tirer(new Random(42));
         System.out.println("Tirage aleatoire : " + alea.getCode());
 
-        // test 5 : Evaluateur
+        // test 5 : l'évaluateur
         Resultat res1 = Evaluateur.evaluer(new Combinaison("RBRV"), new Combinaison("RBRV"));
         System.out.println("Victoire (4/0) -> BP: " + res1.getBienPlaces() + " | MP: " + res1.getMalPlaces());
 

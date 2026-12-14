@@ -4,6 +4,8 @@
  */
 package mastermind_lecomtelucas_priviteranicolas_assoulinealexander;
 
+import mastermind.modele.Essai;
+
 /**
  *
  * @author cl261
@@ -13,8 +15,17 @@ public class Mastermind_LecomteLucas_PriviteraNicolas_AssoulineAlexander {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
-        // TODO code application logic here
+    public static void afficherLigne(int numero, Essai essai) {
+        if (essai == null) {
+            System.out.println(numero + "|....| - | - ");
+            return;
+        }
+        String code = essai.getProposition().getCode();
+        int bp = essai.getResultat().getBienPlaces();
+        int mp = essai.getResultat().getMalPlaces();
+
+        System.out.println(numero + " | " + code + " | " + bp + " | " + mp);
+
     }
-    
+
 }

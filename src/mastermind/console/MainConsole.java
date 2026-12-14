@@ -7,7 +7,7 @@ import mastermind.modele.Essai;
 
 /**
  *
- * @author alex et lucas
+ * @author alex nico lucas
  * premiere console qui permet d'afficher le tableau 
  * 
  */
