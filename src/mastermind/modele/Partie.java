@@ -47,4 +47,23 @@ public class Partie {
         return secret.getCode();
     }
 
+    public boolean proposer(String saisie) {
+        if (estTerminee() || !Combinaison.estValide(saisie)) {
+            return false;
+        }
+
+        Combinaison proposition = new Combinaison(Combinaison.normaliser(saisie));
+        Resultat resultat = Evaluateur.evaluer(secret, proposition);
+        essais.add(new Essai(proposition, resultat));
+
+        if (resultat.getBienPlaces() == 4) {
+            etat = "gagnee";
+        } else if (essais.size() >= MAX_ESSAIS) {
+            etat = "perdue";
+        } else {
+            etat = "en cours";
+        }
+
+        return true;
+    }
 }
